@@ -1,0 +1,119 @@
+/* =========================================================
+   COVER — full moon over the Yamuna, crowned with feathers.
+   Opening widens the moon into a window onto the invitation.
+   ========================================================= */
+.cover {
+  --moon: min(58vw, 34svh, 330px);
+  --halo: calc(var(--moon) * 1.72);
+  --cy: 40%;
+  position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  background:
+    radial-gradient(55% 40% at 50% 42%, var(--cover-1) 0%, var(--cover-2) 45%, var(--cover-3) 100%);
+  /* Opening only animates opacity and transform, which phones run on the GPU. */
+  will-change: opacity;
+  transition: opacity .9s cubic-bezier(.4, 0, .2, 1) .45s, visibility 0s linear 1.4s;
+}
+.cover.is-open { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.cover__stars {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(1.4px 1.4px at 10% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 24% 40%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 38% 10%, #ffe9b0, transparent),
+    radial-gradient(1px 1px at 70% 22%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 84% 46%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 12%, #ffe9b0, transparent),
+    radial-gradient(1.2px 1.2px at 58% 58%, #fff, transparent);
+  background-size: 360px 280px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+.cover__mist {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 40%; pointer-events: none;
+  background: linear-gradient(0deg, rgba(var(--mist-rgb), .16), transparent);
+}
+
+/* ---------- moon & feather crown ---------- */
+.cover__halo-wrap {
+  position: absolute; left: 50%; top: var(--cy);
+  width: var(--halo); height: var(--halo);
+  margin: calc(var(--halo) / -2) 0 0 calc(var(--halo) / -2);
+}
+.cover__halo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  animation: spin 140s linear infinite;
+  will-change: transform, opacity;
+  /* Fade only: zooming this detailed ring would force a costly redraw on tap. */
+  transition: opacity .7s ease;
+}
+.cover.is-open .cover__halo { opacity: 0; }
+.cover.is-open .moon { transform: scale(1.12); }
+
+.moon {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--moon); height: var(--moon); margin: calc(var(--moon) / -2) 0 0 calc(var(--moon) / -2);
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  will-change: transform;
+  transition: transform 1.3s cubic-bezier(.3, 0, .15, 1);
+  background: radial-gradient(circle at 40% 34%, #fffef7, #f7edd3 58%, #e9d7aa);
+  box-shadow:
+    0 0 0 4px #d9b45f, 0 0 0 7px var(--night), 0 0 0 8px rgba(241, 213, 138, .8),
+    inset 0 0 0 6px rgba(255, 255, 255, .6), inset 0 -10px 30px rgba(150, 110, 50, .18),
+    0 0 90px 24px rgba(255, 236, 180, .28);
+}
+.moon__ml { margin: 0; color: var(--rani); font-family: var(--display); text-transform: uppercase; font-size: max(.56rem, calc(var(--moon) * .04)); letter-spacing: .26em; padding-left: .26em; }
+.moon__flute { width: calc(var(--moon) * .46); height: calc(var(--moon) * .11); margin: .15rem 0 .1rem; }
+.moon__names { margin: 0; font-family: var(--script); font-weight: 400; font-size: calc(var(--moon) * .145); line-height: 1.05; color: var(--krishna); }
+.moon__names span { display: block; }
+.moon__amp { padding-left: .8em; }
+.moon__place { margin: .5rem 0 0; font-family: var(--display); text-transform: uppercase; letter-spacing: .26em; font-size: max(.56rem, calc(var(--moon) * .036)); color: var(--ink-soft); padding-left: .26em; }
+
+/* ---------- button below the crown ---------- */
+.cover__center { position: absolute; inset: 0; }
+.cover__btn {
+  position: absolute; left: 50%; top: calc(var(--cy) + var(--halo) * .5 + 14px); /* just below the feather tips */
+  width: 15rem; margin-left: -7.5rem; z-index: 2;
+}
+.cover__hint {
+  position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--halo) * .5 + 14px + 3.5rem);
+  margin: 0; text-align: center; font-family: var(--script); font-size: 1.35rem; color: var(--gold-3); opacity: .85;
+}
+.cover__btn, .cover__hint { transition: opacity .35s ease; }
+.cover.is-open .cover__btn, .cover.is-open .cover__hint { opacity: 0; }
+
+/* ---------- the Yamuna with floating lotuses & lamps ---------- */
+.cover__river { position: absolute; left: 0; right: 0; bottom: 0; height: min(15svh, 130px); }
+.cover__waves { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--river-3); }
+.cover__waves .waves__band--1 path { fill: var(--river-1); }
+.cover__waves .waves__band--2 path { fill: var(--river-2); }
+.cover__waves .waves__band--3 path { fill: var(--river-3); }
+.cover__waves .waves__band--1 { opacity: .55; }
+.floater { position: absolute; bottom: 38%; margin-left: -20px; animation: bob 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); will-change: transform; }
+.floater svg { display: block; width: 100%; height: auto; }
+.floater--diya { aspect-ratio: 1.4; }
+.floater--diya::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: linear-gradient(180deg, #f1d58a, #b98a35 60%, #6e4c17);
+}
+.floater__flame {
+  position: absolute; left: 50%; bottom: 40%; width: 40%; height: 70%; margin-left: -20%;
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  background: radial-gradient(circle at 50% 75%, #fff8d8, #ffd457 45%, #ff8a1e 80%, transparent 82%);
+  box-shadow: 0 0 14px 6px rgba(255, 190, 80, .45);
+  transform-origin: 50% 100%;
+  animation: flicker 1.6s ease-in-out infinite alternate;
+}
+@keyframes bob { 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes flicker { 50% { transform: scale(.9, 1.1) skewX(-3deg); } }
+
+/* short phones: lift the moon a little so the button and caption clear the river */
+@media (max-height: 700px) {
+  .cover { --cy: 37%; --moon: min(56vw, 33svh, 330px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover__halo, .floater, .floater__flame { animation: none; }
+}
